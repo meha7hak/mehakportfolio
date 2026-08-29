@@ -1,8 +1,8 @@
 :root {
-    --color-1: #CF9EFF;
-    --color-2: #FF79C6;
-    --color-3: #BD93F9;
-    --color-4: #8BE9FD;
+    --color-1: #10B981;
+    --color-2: #34D399;
+    --color-3: #6EE7B7;
+    --color-4: #1F6B48;
     --linear-ease: linear(0,
             0.068,
             0.19 2.7%,
@@ -50,7 +50,7 @@
     margin: 0;
     position: relative;
     z-index: 3;
-    color: white;
+    color: var(--text-primary);
     text-shadow: 0 1px 1px hsl(205deg 30% 10% / 0.2);
     align-items: center;
 }
@@ -64,7 +64,7 @@
         color 0.3s ease,
         box-shadow 0.3s ease;
     box-shadow: 0 0 0.5px 1.5px transparent;
-    color: white;
+    color: var(--text-primary);
     white-space: nowrap;
 }
 
@@ -74,13 +74,13 @@
     font-weight: 500;
     font-size: 0.95rem;
     letter-spacing: 0.02em;
-    color: white;
+    color: var(--text-primary);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .gooey-nav-container nav ul li:focus-within:has(:focus-visible) {
-    box-shadow: 0 0 0.5px 1.5px white;
+    box-shadow: 0 0 0.5px 1.5px var(--emerald-bright);
 }
 
 .gooey-nav-container nav ul li::after {
@@ -88,7 +88,7 @@
     position: absolute;
     inset: 0;
     border-radius: 100vw;
-    background: white;
+    background: var(--emerald-primary);
     opacity: 0;
     transform: scale(0);
     transition: all 0.3s ease;
@@ -96,12 +96,12 @@
 }
 
 .gooey-nav-container nav ul li.active {
-    color: black;
+    color: var(--bg-primary);
     text-shadow: none;
 }
 
 .gooey-nav-container nav ul li.active a {
-    color: black;
+    color: var(--bg-primary);
 }
 
 .gooey-nav-container nav ul li.active::after {
@@ -124,7 +124,7 @@
 }
 
 .gooey-nav-container .effect.text {
-    color: white;
+    color: var(--text-primary);
     font-weight: 500;
     font-size: 0.95rem;
     letter-spacing: 0.02em;
@@ -133,7 +133,7 @@
 }
 
 .gooey-nav-container .effect.text.active {
-    color: black;
+    color: var(--bg-primary);
 }
 
 .gooey-nav-container .effect.filter {
@@ -144,7 +144,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: white;
+    background: var(--emerald-primary);
     transform: scale(0);
     opacity: 0;
     z-index: -1;
@@ -181,7 +181,7 @@
 }
 
 .point {
-    background: var(--color, #CF9EFF);
+    background: var(--color, var(--emerald-primary));
     opacity: 1;
     animation: point calc(var(--time)) ease 1 -350ms;
 }
