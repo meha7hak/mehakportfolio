@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send } from "lucide-react";
+import { Mail, Phone, Send } from "lucide-react";
 import "./Contact.css";
 
 const GithubIcon = ({ size = 20, className = "" }) => (
@@ -44,13 +44,13 @@ const Contact = () => {
           viewport={{ once: true }}
         >
           <span className="section-tag">Get In Touch</span>
-          <h2 className="section-title">Let's Build Something Great</h2>
+          <h2 className="section-title">Let&apos;s Build Something Great</h2>
           <p className="section-subtitle">
-            Whether you have a project idea, a position open, or just want to connect, feel free to reach out!
+            Whether you have a project idea, an open position, or just want to connect — feel free to reach out!
           </p>
         </motion.div>
 
-        {/* Quick Social & Email Links */}
+        {/* Quick Contact Links */}
         <motion.div
           className="contact-links-grid"
           initial={{ opacity: 0, y: 30 }}
@@ -59,14 +59,21 @@ const Contact = () => {
           viewport={{ once: true }}
         >
           <a
-            href="mailto:mehak@example.com"
+            href="mailto:mehak.kotarya786@gmail.com"
             className="contact-link-card"
           >
             <Mail className="contact-icon" size={20} />
-            mehak@example.com
+            mehak.kotarya786@gmail.com
           </a>
           <a
-            href="https://github.com"
+            href="tel:+918968335073"
+            className="contact-link-card"
+          >
+            <Phone className="contact-icon" size={20} />
+            +91-8968335073
+          </a>
+          <a
+            href="https://github.com/meha7hak"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-link-card"
@@ -75,7 +82,7 @@ const Contact = () => {
             GitHub
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/mehak78/"
             target="_blank"
             rel="noopener noreferrer"
             className="contact-link-card"

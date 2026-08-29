@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink, Trophy } from "lucide-react";
 import "./Projects.css";
 
 const GithubIcon = ({ size = 18 }) => (
@@ -10,44 +9,174 @@ const GithubIcon = ({ size = 18 }) => (
   </svg>
 );
 
-
+/**
+ * Projects data sourced from Mehak's resume (verified).
+ * demoUrl and githubUrl are set to null when NOT verified — buttons are hidden.
+ */
 const projectsData = [
   {
     id: 1,
-    title: "AI Portfolio & Interactive Studio",
+    title: "DORA — Area Safety Predictor",
+    type: "Personal Project",
+    date: "Aug 2025 – Apr 2026",
     description:
-      "A futuristic, interactive web portfolio built with React, WebGL shaders, particle simulations, smooth scroll Lenis integration, and Framer Motion micro-animations.",
-    techStack: ["React", "WebGL", "Three.js", "Framer Motion", "CSS Grid"],
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    demoUrl: "https://demo.com",
+      "Engineered a location-based safety prediction system with real-time heatmap visualization using GeoJSON and Leaflet. Integrated ML models to classify area safety and display interactive threat maps.",
+    techStack: ["React.js", "Leaflet", "Node.js", "Express.js", "MongoDB", "GeoJSON", "Random Forest", "XGBoost"],
+    features: ["Location-based safety prediction", "Real-time heatmap visualization", "ML classification (RF + XGBoost)", "Node.js/Express REST API"],
+    achievement: "🏆 1st Place — Tech Symphonic 2026",
+    demoUrl: "https://dora-the-area-safety-predictor.vercel.app/",
+    githubUrl: null,
   },
   {
     id: 2,
-    title: "Full Stack E-Commerce Platform",
+    title: "DLS — Duty Leave System",
+    type: "Institutional Project",
+    date: "Mar 2026 – Apr 2026",
     description:
-      "A modern, scalable online marketplace featuring full authentication, product catalog, cart state management, payment gateway integration, and real-time order tracking.",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    image: "https://images.unsplash.com/photo-1556742049-0a67568d0d9f?auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    demoUrl: "https://demo.com",
+      "Architected a role-based MERN web application serving students, faculty, and HODs to submit, review, and approve leave requests. Proposed for real-world deployment to replace the college's manual leave-approval process.",
+    techStack: ["React.js (Vite)", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT"],
+    features: ["3 user roles (Student / Faculty / HOD)", "JWT authentication & session control", "Distinct student/admin access levels", "Leave submission, review & approval workflow"],
+    achievement: null,
+    demoUrl: "https://dls-lkctc.vercel.app/",
+    githubUrl: null,
   },
   {
     id: 3,
-    title: "Real-Time Dev Dashboard",
+    title: "Kaypee Bakery Website",
+    type: "Client Project — In Progress",
+    date: "2026",
     description:
-      "Analytics and task tracking dashboard built for developer teams. Includes interactive data charts, live websocket updates, and dark glassmorphic UI aesthetic.",
-    techStack: ["React", "Node.js", "WebSockets", "MongoDB", "Chart.js"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    demoUrl: "https://demo.com",
+      "Building an end-to-end MERN bakery website with product showcase and ordering features for an active client engagement. Implements WhatsApp-based real-time order communication.",
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    features: ["Product showcase", "Order management", "WhatsApp-based order communication"],
+    achievement: null,
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 4,
+    title: "Boutique E-Commerce Platform",
+    type: "Client Project",
+    date: "Jun 2025 – Jul 2025",
+    description:
+      "Constructed a MERN e-commerce application spanning three core modules for a live client, with clean REST APIs and MongoDB schemas across the full shopping lifecycle.",
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    features: ["Product catalog", "Cart management", "Order tracking", "REST APIs & MongoDB schemas"],
+    achievement: null,
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 5,
+    title: "Zero to Hero — Waste Management Reward Platform",
+    type: "Personal Project",
+    date: "Feb 2025",
+    description:
+      "Developed an incentive-driven web application that rewards users for uploading trash images to encourage responsible waste reporting and categorization.",
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Google Gemini API"],
+    features: ["Image upload & verification", "Reward tracking & incentive system", "AI-based waste type categorization via Gemini API"],
+    achievement: "🥈 2nd Place — Tech Symphonic 2025",
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 6,
+    title: "Flipped — PDF Reader Web App",
+    type: "Personal Project",
+    date: "Dec 2025 – Jan 2026",
+    description:
+      "Programmed a web-based PDF reader featuring a realistic page-flip UI built with PDF.js, with bookmarking and in-document navigation optimized for performance.",
+    techStack: ["React.js", "Node.js", "PDF.js"],
+    features: ["Realistic page-flip interface", "In-document bookmarking", "Navigation controls", "Optimized rendering"],
+    achievement: null,
+    demoUrl: "https://flipped-vtic.vercel.app/",
+    githubUrl: null,
+  },
+  {
+    id: 7,
+    title: "Whisper of Arts — Art Marketplace",
+    type: "Personal Project",
+    date: "Jul 2025",
+    description:
+      "Crafted a full-stack platform for users to buy, sell, and bid on digital artwork, with dynamic artwork listings, user accounts, and real-time interaction features.",
+    techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Angular.js"],
+    features: ["Buy / sell / bid on artwork", "Dynamic artwork listings", "User accounts & profiles"],
+    achievement: null,
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 8,
+    title: "Celebration Station — Event Invitation Website",
+    type: "Personal Project",
+    date: "2026",
+    description:
+      "Devised a custom digital birthday invitation website with a fully responsive, interactive interface for sharing event details with guests.",
+    techStack: ["TypeScript", "Responsive UI Design"],
+    features: ["Custom interactive design", "Responsive layout", "Event detail sharing"],
+    achievement: null,
+    demoUrl: "https://celebration-station.vercel.app/",
+    githubUrl: null,
+  },
+  {
+    id: 9,
+    title: "OceanWaves — Resource Sharing Mobile App",
+    type: "SDC Community Project",
+    date: "2026 – Present",
+    description:
+      "Launched a React Native mobile application for college students to share and access academic resources through a centralized MERN-backed platform. Created through the Software Development Cell (SDC), LKCTC.",
+    techStack: ["React Native", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+    features: ["Cross-platform mobile app", "Centralized resource sharing", "MERN-based REST API backend"],
+    achievement: null,
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 10,
+    title: "Quick Read — Web Summarizer Extension",
+    type: "Personal Project",
+    date: null,
+    description:
+      "Built a browser extension that extracts and parses web page content, generating concise summaries to assist with research, reading, and assignment work.",
+    techStack: ["JavaScript", "Browser Extension APIs"],
+    features: ["Web content extraction", "Concise AI-assisted summarization", "Assignment reading helper"],
+    achievement: null,
+    demoUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: 11,
+    title: "ItzFizz — Scroll-Driven Hero Animation",
+    type: "Personal Project",
+    date: "Mar 2026",
+    description:
+      "Developed a responsive, scroll-driven hero section with synchronized car movement, animated statistics, smooth scroll interactions, and staggered animation sequences.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    features: ["Scroll-driven car animation", "Animated statistics", "Smooth scroll interactions", "Staggered sequences"],
+    achievement: null,
+    demoUrl: "https://meha7hak.github.io/itzfizz/",
+    githubUrl: "https://github.com/meha7hak/itzfizz",
   },
 ];
 
-const Projects = () => {
-  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
-  const currentProject = projectsData[activeProjectIdx];
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 },
+  },
+};
+
+const Projects = () => {
   return (
     <section id="projects" className="projects-section">
       <motion.div
@@ -60,79 +189,96 @@ const Projects = () => {
         <span className="section-tag">Featured Work</span>
         <h2 className="section-title">Projects Showcase</h2>
         <p className="section-subtitle">
-          Explore selected projects highlighting full-stack development, UI craftsmanship, and system architecture.
+          Real projects built across client engagements, internships, and personal exploration — spanning full-stack development, machine learning, and mobile.
         </p>
       </motion.div>
 
-      <div className="projects-showcase-container">
-        {/* Project Selector Tabs */}
-        <div className="projects-nav-tabs">
-          {projectsData.map((project, idx) => (
-            <button
-              key={project.id}
-              className={`project-tab-btn ${
-                activeProjectIdx === idx ? "active" : ""
-              }`}
-              onClick={() => setActiveProjectIdx(idx)}
-            >
-              0{idx + 1}. {project.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Animated Project Showcase Card */}
-        <AnimatePresence mode="wait">
+      <motion.div
+        className="projects-grid"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+      >
+        {projectsData.map((project) => (
           <motion.div
-            key={currentProject.id}
-            className="project-card"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -30 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            key={project.id}
+            className="project-grid-card"
+            variants={cardVariants}
+            whileHover={{ y: -6, transition: { duration: 0.25 } }}
           >
-            <div className="project-image-wrap">
-              <img
-                src={currentProject.image}
-                alt={currentProject.title}
-                className="project-image"
-              />
-            </div>
-            <div className="project-content">
-              <h3 className="project-title">{currentProject.title}</h3>
-              <p className="project-description">{currentProject.description}</p>
-              
+            {/* Top accent line */}
+            <div className="project-card-accent" />
+
+            <div className="project-grid-content">
+              {/* Header */}
+              <div className="project-grid-header">
+                <div>
+                  <span className="project-type-badge">{project.type}</span>
+                  {project.date && (
+                    <span className="project-date">{project.date}</span>
+                  )}
+                </div>
+              </div>
+
+              <h3 className="project-grid-title">{project.title}</h3>
+              <p className="project-description">{project.description}</p>
+
+              {/* Achievement badge */}
+              {project.achievement && (
+                <div className="project-achievement">
+                  <Trophy size={14} />
+                  <span>{project.achievement}</span>
+                </div>
+              )}
+
+              {/* Key Features */}
+              {project.features && project.features.length > 0 && (
+                <ul className="project-features">
+                  {project.features.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Tech Stack */}
               <div className="project-tech-stack">
-                {currentProject.techStack.map((tech, tIdx) => (
-                  <span key={tIdx} className="tech-tag">
-                    {tech}
-                  </span>
+                {project.techStack.map((tech, tIdx) => (
+                  <span key={tIdx} className="tech-tag">{tech}</span>
                 ))}
               </div>
 
-              <div className="project-buttons">
-                <a
-                  href={currentProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-project btn-github"
-                >
-                  <GithubIcon size={18} />
-                  Code
-                </a>
-                <a
-                  href={currentProject.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-project btn-demo"
-                >
-                  <ExternalLink size={18} />
-                  Live Demo
-                </a>
-              </div>
+              {/* Buttons — only rendered when URL is verified (not null) */}
+              {(project.githubUrl || project.demoUrl) && (
+                <div className="project-buttons">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-project btn-github"
+                    >
+                      <GithubIcon size={16} />
+                      Code
+                    </a>
+                  )}
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-project btn-demo"
+                    >
+                      <ExternalLink size={16} />
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
-        </AnimatePresence>
-      </div>
+        ))}
+      </motion.div>
     </section>
   );
 };

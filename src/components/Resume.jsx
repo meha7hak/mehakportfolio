@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Eye, Download, FileText } from "lucide-react";
 import "./Resume.css";
 
+const RESUME_PDF = "/resume/MehakkResume75.pdf";
+
 const Resume = () => {
   return (
     <section id="resume" className="resume-section">
@@ -47,30 +49,25 @@ const Resume = () => {
           <div className="preview-overlay">
             <div className="preview-overlay-text">
               <FileText size={18} style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }} />
-              Click below to view or download full PDF document
+              Click below to view or download full PDF
             </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* Action Buttons — using real PDF path, no placeholders */}
         <div className="resume-actions">
           <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              alert("Resume viewer opened.");
-            }}
+            href={RESUME_PDF}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-resume btn-resume-view"
           >
             <Eye size={18} />
             View Resume
           </a>
           <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault();
-              alert("Downloading Mehak_Resume.pdf...");
-            }}
+            href={RESUME_PDF}
+            download="Mehak_Resume.pdf"
             className="btn-resume btn-resume-download"
           >
             <Download size={18} />

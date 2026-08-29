@@ -1,22 +1,50 @@
 import { motion } from "framer-motion";
-import { Layout, Server, Wrench } from "lucide-react";
+import { Code2, Server, Database, Shield, Brain, Wrench, Cloud, Layout } from "lucide-react";
 import "./Skills.css";
 
+/**
+ * Technical skills sourced directly from Mehak's resume.
+ */
 const skillCategories = [
+  {
+    title: "Languages",
+    icon: <Code2 className="category-icon" size={24} />,
+    skills: ["JavaScript", "TypeScript", "C++", "C", "Python"],
+  },
   {
     title: "Frontend",
     icon: <Layout className="category-icon" size={24} />,
-    skills: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"],
+    skills: ["React.js", "React.js (Vite)", "React Native", "Responsive UI Design", "Tailwind CSS"],
   },
   {
     title: "Backend",
     icon: <Server className="category-icon" size={24} />,
-    skills: ["Node.js", "Express", "MongoDB"],
+    skills: ["Node.js", "Express.js", "REST API Design", "Server-Side Rendering", "MERN Stack Architecture"],
   },
   {
-    title: "Tools & Platforms",
+    title: "Database",
+    icon: <Database className="category-icon" size={24} />,
+    skills: ["MongoDB", "MongoDB Atlas", "Mongoose", "GeoJSON"],
+  },
+  {
+    title: "Auth & Security",
+    icon: <Shield className="category-icon" size={24} />,
+    skills: ["JWT", "Bcrypt", "Google OAuth"],
+  },
+  {
+    title: "AI / ML",
+    icon: <Brain className="category-icon" size={24} />,
+    skills: ["Machine Learning", "Random Forest", "XGBoost", "Google Gemini API", "ML Model Integration"],
+  },
+  {
+    title: "Tools",
     icon: <Wrench className="category-icon" size={24} />,
-    skills: ["Git", "GitHub", "Postman", "Vercel"],
+    skills: ["Git", "GitHub", "Postman", "Cloudinary", "Multer"],
+  },
+  {
+    title: "Cloud & Deployment",
+    icon: <Cloud className="category-icon" size={24} />,
+    skills: ["Vercel", "Render", "Docker", "Google Cloud"],
   },
 ];
 
@@ -25,7 +53,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.15,
     },
   },
 };
@@ -40,7 +68,7 @@ const cardVariants = {
 };
 
 const badgeVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
+  hidden: { opacity: 0, scale: 0.85 },
   visible: {
     opacity: 1,
     scale: 1,
@@ -59,9 +87,9 @@ const Skills = () => {
         viewport={{ once: true }}
       >
         <span className="section-tag">Tech Stack</span>
-        <h2 className="section-title">Skills & Capabilities</h2>
+        <h2 className="section-title">Skills &amp; Capabilities</h2>
         <p className="section-subtitle">
-          Technologies and tools I use to bring ideas to life.
+          Technologies and tools I use to build full-stack, AI-integrated, and mobile applications.
         </p>
       </motion.div>
 

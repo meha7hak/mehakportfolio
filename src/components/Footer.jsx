@@ -25,13 +25,13 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} Mehak. All rights reserved.
           </p>
           <span className="footer-note">
-            Thanks for visiting! Built with <Heart size={14} style={{ display: "inline", color: "#ff79dc", verticalAlign: "middle" }} /> & React.
+            Thanks for visiting! Built with <Heart size={14} style={{ display: "inline", color: "#ff79dc", verticalAlign: "middle" }} /> &amp; React.
           </span>
         </div>
 
         <div className="footer-socials">
           <a
-            href="https://github.com"
+            href="https://github.com/meha7hak"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -40,7 +40,7 @@ const Footer = () => {
             <GithubIcon size={20} />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/mehak78/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -49,7 +49,7 @@ const Footer = () => {
             <LinkedinIcon size={20} />
           </a>
           <a
-            href="mailto:mehak@example.com"
+            href="mailto:mehak.kotarya786@gmail.com"
             aria-label="Email"
             className="footer-social-link"
           >
