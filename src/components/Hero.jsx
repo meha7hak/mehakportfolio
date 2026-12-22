@@ -31,8 +31,8 @@ const marqueeItems = [
   "AI & ML INTEGRATION",
   "MERN STACK",
   "CREATIVE TECHNOLOGY",
-  "OPEN SOURCE",
-  "JALANDHAR, INDIA",
+  "OPEN SOURCE CONTRIBUTOR",
+  "TECH EXPLORER"
 ];
 
 const Hero = () => {
@@ -136,11 +136,11 @@ const Hero = () => {
           <div className="na-hero-footnote">
             <div>
               <span className="na-foot-label">Discipline</span>
-              <span className="na-foot-val">MERN · AI/ML · Mobile</span>
+              <span className="na-foot-val">MERN · AI/ML · WebApps</span>
             </div>
             <div>
-              <span className="na-foot-label">Education</span>
-              <span className="na-foot-val">B.Tech CSE · SGPA 9.0</span>
+              <span className="na-foot-label">Open Source Contribution</span>
+              <span className="na-foot-val">Yes, in Progress...</span>
             </div>
             <div>
               <span className="na-foot-label">Status</span>
