@@ -1,62 +1,90 @@
-/* Footer styling */
-.footer-section {
-  width: 100%;
-  padding: 3rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-  z-index: 5;
-  background: rgba(6, 0, 16, 0.6);
-  backdrop-filter: blur(8px);
+.na-footer {
+  background-color: var(--burgundy-deep);
+  color: var(--ivory);
+  padding-block: 2.5rem;
 }
 
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
+.na-footer-inner {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 1.5rem;
 }
 
-.footer-left {
+.na-footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ivory);
+}
+
+.na-footer-logo span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dusty-pink);
+  vertical-align: top;
+  margin-left: 2px;
+}
+
+.na-footer-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--dusty-pink-light);
+  margin-top: 0.3rem;
+}
+
+.na-footer-meta {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--stone);
 }
 
-.footer-copy {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+.na-footer-sep {
+  color: var(--dusty-pink);
 }
 
-.footer-note {
-  font-size: 0.85rem;
-  color: #cf9eff;
-  font-family: var(--font-heading);
-}
-
-.footer-socials {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.footer-social-link {
-  color: var(--text-secondary);
-  transition: all 0.25s ease;
+.na-footer-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.65rem;
 }
 
-.footer-social-link:hover {
-  color: #cf9eff;
+.na-footer-icon-link {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--dusty-pink);
+  color: var(--ivory);
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.na-footer-icon-link:hover {
+  background-color: var(--dusty-pink);
+  color: var(--ink);
   transform: translateY(-2px);
 }
 
-@media (max-width: 640px) {
-  .footer-container {
+.na-btn-top {
+  padding: 0.58rem 0.9rem;
+  font-size: 0.72rem;
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0px var(--ivory);
+}
+
+@media (max-width: 720px) {
+  .na-footer-inner {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
   }
 }

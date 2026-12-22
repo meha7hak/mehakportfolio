@@ -20,7 +20,7 @@ const GooeyNav = ({
     const noise = (n = 1) => n / 2 - Math.random() * n;
 
     const getXY = (distance, pointIndex, totalPoints) => {
-        const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
+        const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 350 +);
         return [distance * Math.cos(angle), distance * Math.sin(angle)];
     };
 
@@ -166,9 +166,9 @@ const GooeyNav = ({
                 <ul ref={navRef}>
                     {items.map((item, index) => (
                         <li key={index} className={activeIndex === index ? 'active' : ''}>
-                            <a 
-                                href={item.href || '#'} 
-                                onClick={e => handleClick(e, index)} 
+                            <a
+                                href={item.href || '#'}
+                                onClick={e => handleClick(e, index)}
                                 onKeyDown={e => handleKeyDown(e, index)}
                             >
                                 {item.label}

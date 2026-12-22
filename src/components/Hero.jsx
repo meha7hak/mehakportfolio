@@ -1,243 +1,206 @@
-/* eslint-disable no-unused-vars */
-import { useRef, useState, Component } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import LaserFlow from "./LaserFlow";
-import Lanyard from "./Lanyard";
-import FoldText from "./FoldText";
-import WarpText from "./WarpText";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowDownRight, Download, Sparkles } from "lucide-react";
 import "./Hero.css";
 
-class LaserFlowErrorBoundary extends Component {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="homepage-laser-wrap" style={{ background: "transparent" }} />
-      );
-    }
-    return this.props.children;
-  }
-}
+const RESUME_PDF = "/resume/MehakkResume75.pdf";
+/**
+ * Replace `/M1.jpeg` with any preferred portrait stored in `public/`.
+ * Existing portraits available: `/M1.jpeg` and `/mehak.jpeg`.
+ */
+const PORTRAIT_SRC = "/M1.jpeg";
 
-class LanyardErrorBoundary extends Component {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  componentDidCatch(error, errorInfo) {
-    console.error("Lanyard Error caught in boundary:", error, errorInfo);
-  }
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
-    return this.props.children;
-  }
-}
-
-const checkWebGL = () => {
-  try {
-    const canvas = document.createElement("canvas");
-    return !!(
-      window.WebGLRenderingContext &&
-      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
-    );
-  } catch (e) {
-    return false;
-  }
-};
-
-const LanyardFallback = () => (
-  <div className="homepage-photo-left">
-    <img
-      src="/mehak.jpeg"
-      alt="Mehak"
-      style={{
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        objectPosition: "center",
-        display: "block",
-      }}
-    />
-  </div>
+const GithubIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
 );
 
+const LinkedinIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const marqueeItems = [
+  "NEO-ATELIER",
+  "FULL STACK ENGINEERING",
+  "AI & ML INTEGRATION",
+  "MERN STACK",
+  "CREATIVE TECHNOLOGY",
+  "OPEN SOURCE",
+  "JALANDHAR, INDIA",
+];
+
 const Hero = () => {
-  const heroRef = useRef(null);
-  const laserWrapRef = useRef(null);
-  const [hasWebGL] = useState(() => checkWebGL());
-  const shouldReduceMotion = useReducedMotion();
-
-  // Framer motion scroll values relative to hero section
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Scroll animations per specification:
-  // - Profile image scales to ~0.9 and shifts slightly left
-  const imageScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.9]);
-  const imageX = useTransform(scrollYProgress, [0, 0.8], [0, -20]);
-
-  // - Text moves upward slightly and fades gradually
-  const textY = useTransform(scrollYProgress, [0, 0.8], [0, -30]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  // - LaserFlow fades gradually after the hero
-  const laserOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const motionImageStyle = shouldReduceMotion ? {} : { scale: imageScale, x: imageX };
-  const motionTextStyle = shouldReduceMotion ? {} : { y: textY, opacity: textOpacity };
-  const laserStyle = shouldReduceMotion ? { zIndex: 0 } : { zIndex: 0, opacity: laserOpacity };
+  const [imgError, setImgError] = useState(false);
 
   return (
-    <section id="home" ref={heroRef} className="hero-section">
-      {/* Bordered content container */}
-      <div className="homepage-content-border">
-        {/* 2. LaserFlow layered at the hero border edge */}
+    <section id="home" className="na-hero">
+      <div className="na-container na-hero-grid">
+        {/* Left: Editorial Typography Column */}
         <motion.div
-          ref={laserWrapRef}
-          className="homepage-laser-wrap"
-          style={laserStyle}
-          onMouseMove={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const el = laserWrapRef.current;
-            if (el) {
-              el.style.setProperty("--mx", `${x}px`);
-              el.style.setProperty("--my", `${y}px`);
-            }
-          }}
-          onMouseLeave={() => {
-            const el = laserWrapRef.current;
-            if (el) {
-              el.style.setProperty("--mx", "-9999px");
-              el.style.setProperty("--my", "-9999px");
-            }
-          }}
+          className="na-hero-copy"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <LaserFlowErrorBoundary>
-            <LaserFlow
-              horizontalBeamOffset={0.0}
-              verticalBeamOffset={0.12}
-              color="#CF9EFF"
-              horizontalSizing={0.5}
-              verticalSizing={5}
-              wispDensity={1}
-              wispSpeed={15}
-              wispIntensity={5}
-              flowSpeed={0.35}
-              flowStrength={0.25}
-              fogIntensity={0.14}
-              fogScale={0.18}
-              fogFallSpeed={0.6}
-              decay={1.1}
-              falloffStart={1.2}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                pointerEvents: "none",
-              }}
-            />
-          </LaserFlowErrorBoundary>
-        </motion.div>
-
-        <div className="homepage-content-inner">
-          <div className="hero-visual-zone">
-            <p className="hero-identity" aria-label="Aspiring Full Stack Dev">
-              <span>Aspiring</span>
-              <span>Full Stack</span>
-              <span>Dev</span>
-            </p>
-
-            <motion.div
-              className="hero-lanyard-container"
-              style={motionImageStyle}
-            >
-              {hasWebGL ? (
-                <LanyardErrorBoundary fallback={<LanyardFallback />}>
-                  <Lanyard
-                    position={[0, 0, 16]}
-                    gravity={[0, -40, 0]}
-                    frontImage="/mehak.jpeg"
-                    imageFit="cover"
-                  />
-                </LanyardErrorBoundary>
-              ) : (
-                <LanyardFallback />
-              )}
-            </motion.div>
+          <div className="na-hero-meta-row">
+            <span className="na-kicker">Issue 01 · Neo-Atelier</span>
+            <span className="na-hero-coords">31.3260° N · 75.5762° E</span>
           </div>
 
-          <div className="hero-divider" aria-hidden="true" />
+          <h1 className="na-hero-title">
+            <motion.span
+              className="na-hero-line"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.08 }}
+            >
+              Hello, I&apos;m
+            </motion.span>
+            <motion.span
+              className="na-hero-line na-hero-name"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.16 }}
+            >
+              Mehak<span className="na-hero-dot">.</span>
+            </motion.span>
+          </h1>
+
+          <motion.p
+            className="na-hero-tagline"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.24 }}
+          >
+            An engineer with an{" "}
+            <span className="na-serif-accent na-hero-italic">artistic mind.</span>
+          </motion.p>
+
+          <motion.p
+            className="na-hero-lead"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.32 }}
+          >
+            I design, develop and experiment with digital experiences, bringing
+            together software engineering, AI and creative thinking.
+          </motion.p>
 
           <motion.div
-            className="homepage-welcome"
-            style={motionTextStyle}
+            className="na-hero-actions"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.4 }}
           >
-            <div className="hero-copy">
-              <p className="hero-kicker">01 / FULL STACK DEVELOPER</p>
-              <h1 className="homepage-welcome-title">
-                <FoldText
-                  text="Hi, I'm Mehak!"
-                  splitBy="char"
-                  hinge="top"
-                  trigger="mount"
-                  duration={5}
-                  stagger={0.065}
-                  ease="power3.out"
-                  perspective={700}
-                  creaseShading={0.5}
-                  fontSize="inherit"
-                  fontWeight="inherit"
-                  color="inherit"
-                />
-              </h1>
-              <p className="hero-statement">CRAZY AND CREATIVE DEV.</p>
-              <WarpText
-                text="Full Stack Developer focused on building modern, responsive web applications, from intuitive interfaces to scalable backend systems."
-                color="#e2d9f3"
-                warpStrength={0.06}
-                warpScale={1.6}
-                speed={0.45}
-                pointerInfluence={0.38}
-                pointerStrength={0.32}
-                refraction={0.014}
-                ripple
-                fontSize="clamp(0.95rem, 1.3vw, 1.15rem)"
-                fontWeight={400}
-                fontFamily="inherit"
-                letterSpacing="0em"
-                lineHeight={1.6}
-                style={{ width: "min(100%, 600px)", height: "150px" }}
-              />
-            </div>
+            <a href="#projects" className="na-btn na-btn--primary">
+              <span>Explore My Work</span>
+              <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
 
-            <div className="hero-actions" aria-label="Hero links">
-              <div className="hero-social-links">
-                <a href="https://github.com/meha7hak" target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/mehak78/" target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-              </div>
+            <a
+              href={RESUME_PDF}
+              download="Mehak_Resume.pdf"
+              className="na-btn na-btn--pink"
+            >
+              <Download size={15} aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+
+            <div className="na-hero-socials">
               <a
-                className="hero-resume-link"
-                href="/resume/MehakkResume75.pdf"
+                href="https://github.com/meha7hak"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                className="na-btn na-btn--ghost na-social-btn"
+                aria-label="GitHub profile"
               >
-                Resume
+                <GithubIcon size={16} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mehak78/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="na-btn na-btn--ghost na-social-btn"
+                aria-label="LinkedIn profile"
+              >
+                <LinkedinIcon size={16} />
+                <span>LinkedIn</span>
               </a>
             </div>
           </motion.div>
+
+          {/* Compact Editorial Metadata Strip */}
+          <div className="na-hero-footnote">
+            <div>
+              <span className="na-foot-label">Discipline</span>
+              <span className="na-foot-val">MERN · AI/ML · Mobile</span>
+            </div>
+            <div>
+              <span className="na-foot-label">Education</span>
+              <span className="na-foot-val">B.Tech CSE · SGPA 9.0</span>
+            </div>
+            <div>
+              <span className="na-foot-label">Status</span>
+              <span className="na-foot-val na-status-live">Open to Opportunities</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right: Portrait-Led Composition */}
+        <motion.div
+          className="na-hero-portrait-col"
+          initial={{ opacity: 0, scale: 0.94, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Decorative Neo-Brutalist Backing Shapes */}
+          <div className="na-portrait-back-burgundy" aria-hidden="true" />
+          <div className="na-portrait-back-pink" aria-hidden="true" />
+
+          {/* Floating Editorial Stamp */}
+          <div className="na-hero-stamp" aria-hidden="true">
+            <Sparkles size={14} />
+            <span>The Artistic Engineer</span>
+          </div>
+
+          <figure className="na-portrait-frame">
+            {!imgError ? (
+              <img
+                src={PORTRAIT_SRC}
+                alt="Portrait of Mehak, Full Stack Developer"
+                className="na-portrait-img"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <div className="na-portrait-placeholder">
+                <span className="na-placeholder-code">PORTRAIT SLOT</span>
+                <p>Replace <code>public/M1.jpeg</code> with your photograph.</p>
+              </div>
+            )}
+            <figcaption className="na-portrait-caption">
+              <span>FIG. 01 — MEHAK</span>
+              <span>ARCHIVE / 2026</span>
+            </figcaption>
+          </figure>
+        </motion.div>
+      </div>
+
+      {/* Editorial Ticker Strip */}
+      <div className="na-marquee" aria-hidden="true">
+        <div className="na-marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="na-marquee-item">
+              <span>{item}</span>
+              <span className="na-marquee-star">✦</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

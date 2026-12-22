@@ -1,134 +1,67 @@
 import { motion } from "framer-motion";
-import { Code2, Server, Database, Shield, Brain, Wrench, Cloud, Layout } from "lucide-react";
+import { skillGroups } from "../data/skills";
 import "./Skills.css";
-
-/**
- * Technical skills sourced directly from Mehak's resume.
- */
-const skillCategories = [
-  {
-    title: "Languages",
-    icon: <Code2 className="category-icon" size={24} />,
-    skills: ["JavaScript", "TypeScript", "C++", "C", "Python"],
-  },
-  {
-    title: "Frontend",
-    icon: <Layout className="category-icon" size={24} />,
-    skills: ["React.js", "React.js (Vite)", "React Native", "Responsive UI Design", "Tailwind CSS"],
-  },
-  {
-    title: "Backend",
-    icon: <Server className="category-icon" size={24} />,
-    skills: ["Node.js", "Express.js", "REST API Design", "Server-Side Rendering", "MERN Stack Architecture"],
-  },
-  {
-    title: "Database",
-    icon: <Database className="category-icon" size={24} />,
-    skills: ["MongoDB", "MongoDB Atlas", "Mongoose", "GeoJSON"],
-  },
-  {
-    title: "Auth & Security",
-    icon: <Shield className="category-icon" size={24} />,
-    skills: ["JWT", "Bcrypt", "Google OAuth"],
-  },
-  {
-    title: "AI / ML",
-    icon: <Brain className="category-icon" size={24} />,
-    skills: ["Machine Learning", "Random Forest", "XGBoost", "Google Gemini API", "ML Model Integration"],
-  },
-  {
-    title: "Tools",
-    icon: <Wrench className="category-icon" size={24} />,
-    skills: ["Git", "GitHub", "Postman", "Cloudinary", "Multer"],
-  },
-  {
-    title: "Cloud & Deployment",
-    icon: <Cloud className="category-icon" size={24} />,
-    skills: ["Vercel", "Render", "Docker", "Google Cloud"],
-  },
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6 },
-  },
-};
-
-const badgeVariants = {
-  hidden: { opacity: 0, scale: 0.85 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.3 },
-  },
-};
 
 const Skills = () => {
   return (
-    <section id="skills" className="skills-section">
-      <motion.div
-        className="skills-header"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-      >
-        <span className="section-tag">Tech Stack</span>
-        <h2 className="section-title">Skills &amp; Capabilities</h2>
-        <p className="section-subtitle">
-          Technologies and tools I use to build full-stack, AI-integrated, and mobile applications.
-        </p>
-      </motion.div>
-
-      <motion.div
-        className="skills-categories"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        {skillCategories.map((cat, idx) => (
+    <section id="skills" className="na-skills">
+      <div className="na-container">
+        <div className="na-skills-top">
           <motion.div
-            key={idx}
-            className="skill-category-card"
-            variants={cardVariants}
+            className="na-skills-head"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
-            <div className="category-title-wrap">
-              {cat.icon}
-              <h3 className="category-title">{cat.title}</h3>
-            </div>
-            <motion.div
-              className="skills-badge-grid"
-              variants={containerVariants}
-            >
-              {cat.skills.map((skill, sIdx) => (
-                <motion.span
-                  key={sIdx}
-                  className="skill-badge"
-                  variants={badgeVariants}
-                  whileHover={{ scale: 1.05, y: -4 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  {skill}
-                </motion.span>
-              ))}
-            </motion.div>
+            <span className="na-kicker">03 · Skills</span>
+            <h2 className="na-section-title">
+              Tools of the{" "}
+              <span className="na-serif-accent na-skills-italic">atelier.</span>
+            </h2>
           </motion.div>
-        ))}
-      </motion.div>
+
+          <motion.p
+            className="na-section-sub"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            Technologies I reach for when architecting full-stack web platforms,
+            cross-platform mobile apps, and AI-integrated digital experiences.
+          </motion.p>
+        </div>
+
+        <div className="na-skills-grid">
+          {skillGroups.map((group, idx) => (
+            <motion.article
+              key={group.id}
+              className={`na-skill-card na-skill-card--${group.accent}`}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: idx * 0.06 }}
+              viewport={{ once: true, amount: 0.15 }}
+            >
+              <div className="na-skill-card-head">
+                <span className="na-skill-index">{group.index}</span>
+                <div>
+                  <h3 className="na-skill-title">{group.title}</h3>
+                  <p className="na-skill-sub">{group.subtitle}</p>
+                </div>
+              </div>
+
+              <ul className="na-skill-tags">
+                {group.items.map((item) => (
+                  <li key={item} className="na-skill-tag">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

@@ -1,80 +1,90 @@
 import { motion } from "framer-motion";
-import { Eye, Download, FileText } from "lucide-react";
+import { Download, Eye, FileText, ArrowUpRight } from "lucide-react";
 import "./Resume.css";
 
 const RESUME_PDF = "/resume/MehakkResume75.pdf";
 
+const highlights = [
+  { label: "Education", value: "B.Tech CSE · LKCTC (SGPA 9.0)" },
+  { label: "Core Stack", value: "MERN · React Native · REST APIs" },
+  { label: "AI / ML", value: "Gemini API · Random Forest · XGBoost" },
+  { label: "Problem Solving", value: "LeetCode 1,845 (Top 6.54% Global)" },
+];
+
 const Resume = () => {
   return (
-    <section id="resume" className="resume-section">
-      <motion.div
-        className="resume-header"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-      >
-        <span className="section-tag">Curriculum Vitae</span>
-        <h2 className="section-title">Professional Resume</h2>
-        <p className="section-subtitle">
-          Detailed overview of education, technical experience, projects, and skills.
-        </p>
-      </motion.div>
+    <section id="resume" className="na-resume">
+      <div className="na-container">
+        <motion.div
+          className="na-resume-card"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {/* Left: Editorial Summary & Actions */}
+          <div className="na-resume-copy">
+            <span className="na-kicker">07 · Curriculum Vitae</span>
+            <h2 className="na-section-title">
+              The formal{" "}
+              <span className="na-serif-accent na-resume-italic">dossier.</span>
+            </h2>
+            <p className="na-section-sub">
+              Full Stack Developer skilled in the MERN stack, REST APIs, and
+              AI/ML-integrated applications. Download or preview the complete PDF
+              for education, internships, projects, and certifications.
+            </p>
 
-      <motion.div
-        className="resume-glass-card"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        {/* Resume Preview Frame */}
-        <div className="resume-preview-frame">
-          <div className="resume-preview-header">
-            <div>
-              <h3 className="preview-name">Mehak</h3>
-              <p className="preview-role">Full Stack Developer</p>
-            </div>
-            <span className="preview-badge">Available for Roles</span>
-          </div>
-
-          <div className="resume-preview-content">
-            <div className="preview-line long accent" />
-            <div className="preview-line medium" />
-            <div className="preview-line short" />
-            <div className="preview-line long" />
-            <div className="preview-line medium accent" />
-          </div>
-
-          <div className="preview-overlay">
-            <div className="preview-overlay-text">
-              <FileText size={18} style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }} />
-              Click below to view or download full PDF
+            <div className="na-resume-actions">
+              <a
+                href={RESUME_PDF}
+                download="Mehak_Resume.pdf"
+                className="na-btn na-btn--primary"
+              >
+                <Download size={16} aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+              <a
+                href={RESUME_PDF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="na-btn na-btn--pink"
+              >
+                <Eye size={16} aria-hidden="true" />
+                <span>View PDF</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
-        </div>
 
-        {/* Action Buttons — using real PDF path, no placeholders */}
-        <div className="resume-actions">
-          <a
-            href={RESUME_PDF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-resume btn-resume-view"
-          >
-            <Eye size={18} />
-            View Resume
-          </a>
-          <a
-            href={RESUME_PDF}
-            download="Mehak_Resume.pdf"
-            className="btn-resume btn-resume-download"
-          >
-            <Download size={18} />
-            Download Resume
-          </a>
-        </div>
-      </motion.div>
+          {/* Right: Editorial CV Sheet Preview */}
+          <div className="na-cv-sheet">
+            <div className="na-cv-top">
+              <div>
+                <div className="na-cv-name">MEHAK</div>
+                <div className="na-cv-role">Full Stack Developer · Jalandhar, IN</div>
+              </div>
+              <div className="na-cv-icon" aria-hidden="true">
+                <FileText size={20} />
+              </div>
+            </div>
+
+            <div className="na-cv-list">
+              {highlights.map((item) => (
+                <div key={item.label} className="na-cv-row">
+                  <span className="na-cv-label">{item.label}</span>
+                  <span className="na-cv-value">{item.value}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="na-cv-foot">
+              <span>FILE: MehakkResume75.pdf</span>
+              <span className="na-cv-status">READY</span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };

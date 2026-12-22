@@ -1,176 +1,163 @@
 import { motion } from "framer-motion";
+import { Feather, Cpu, Code2, Sparkles } from "lucide-react";
 import "./About.css";
 
-/**
- * Stats sourced from resume:
- * - LeetCode contest rating: 1,845 (top 6.54% globally)
- * - DSA problems solved: 180+
- * - 2 internships / training programs completed
- * - 11 projects built (from projects section)
- */
 const stats = [
-  { number: "1,845", label: "LeetCode Contest Rating" },
-  { number: "Top 6.54%", label: "Globally on LeetCode" },
-  { number: "180+", label: "DSA Problems Solved" },
-  { number: "3+", label: "Internships & Training Programs" },
+  { number: "1,845", label: "LeetCode Contest Rating", accent: "burgundy" },
+  { number: "Top 6.54%", label: "Globally on LeetCode", accent: "pink" },
+  { number: "350+", label: "DSA Problems Solved", accent: "stone" },
+  { number: "9.0", label: "B.Tech CSE SGPA · LKCTC", accent: "ivory" },
+];
+
+const pillars = [
+  {
+    icon: Code2,
+    title: "Full-Stack Systems",
+    text: "MERN architecture, REST APIs, role-based access, and responsive React Native mobile apps.",
+  },
+  {
+    icon: Cpu,
+    title: "AI & ML Integration",
+    text: "Integrating Google Gemini API, Random Forest, and XGBoost into real-world web products.",
+  },
+  {
+    icon: Sparkles,
+    title: "Open Source & Campus",
+    text: "Building campus tools with SDC LKCTC and leading peer AI learning as AI Club President.",
+  },
+  {
+    icon: Feather,
+    title: "Creative Studio Mind",
+    text: "Writing, visual storytelling, design experimentation, and expressive web typography.",
+  },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="about-section">
-      <motion.div
-        className="about-header"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-      >
-        <span className="section-tag">About Me</span>
-        <h2 className="section-title">Driven by Curiosity &amp; Code</h2>
-        <p className="section-subtitle">
-          Full Stack Developer building real-world MERN applications, from responsive interfaces to scalable REST API backends.
-        </p>
-      </motion.div>
-
-      <div className="about-grid">
-        {/* Left: Decorative Code Editor */}
+    <section id="about" className="na-about">
+      <div className="na-container">
         <motion.div
-          className="code-editor-card"
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
+          className="na-about-head"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <div className="editor-header">
-            <div className="editor-dots">
-              <span className="dot red" />
-              <span className="dot yellow" />
-              <span className="dot green" />
-            </div>
-            <span className="editor-filename">developer.config.js</span>
-          </div>
-          <div className="editor-body">
-            <div className="code-line">
-              <span className="line-num">1</span>
-              <span>
-                <span className="code-keyword">const</span>{" "}
-                <span className="code-variable">developer</span> = &#123;
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">2</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">name</span>:{" "}
-                <span className="code-string">&quot;Mehak&quot;</span>,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">3</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">location</span>:{" "}
-                <span className="code-string">&quot;Jalandhar, Punjab, India&quot;</span>,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">4</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">role</span>:{" "}
-                <span className="code-string">&quot;Full Stack Developer&quot;</span>,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">5</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">stack</span>: [
-                <span className="code-string">&quot;MERN&quot;</span>,{" "}
-                <span className="code-string">&quot;REST APIs&quot;</span>,{" "}
-                <span className="code-string">&quot;ML&quot;</span>],
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">6</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">education</span>:{" "}
-                <span className="code-string">&quot;B.Tech CSE @ LKCTC&quot;</span>,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">7</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-property">build</span>:{" "}
-                <span className="code-function">()</span> =&gt; &#123;
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">8</span>
-              <span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <span className="code-keyword">return</span>{" "}
-                <span className="code-string">&quot;Impactful Digital Solutions&quot;</span>;
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">9</span>
-              <span>&nbsp;&nbsp;&#125;</span>
-            </div>
-            <div className="code-line">
-              <span className="line-num">10</span>
-              <span>&#125;;</span>
-            </div>
-          </div>
+          <span className="na-kicker">02 · About</span>
+          <h2 className="na-section-title">
+            Driven by curiosity,{" "}
+            <span className="na-serif-accent na-about-italic">code &amp; craft.</span>
+          </h2>
         </motion.div>
 
-        {/* Right: About Text */}
+        <div className="na-about-grid">
+          {/* Left: Magazine Editorial Essay */}
+          <motion.div
+            className="na-about-essay"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <p className="na-about-dropcap">
+              I&apos;m <strong>Mehak</strong> — a Computer Science Engineering student
+              and Full Stack Developer based in Jalandhar, Punjab, India. I specialize
+              in the <strong>MERN stack</strong> and REST API engineering, blending
+              dependable architecture with an eye for expressive digital aesthetics.
+            </p>
+
+            <p className="na-about-body">
+              From building a location-based safety predictor powered by{" "}
+              <span className="na-mark">Random Forest &amp; XGBoost</span> to crafting
+              client e-commerce platforms, mobile apps through the Software Development
+              Cell (SDC), and institutional role-based systems, I love software that
+              solves genuine problems cleanly.
+            </p>
+
+            <p className="na-about-body">
+              Beyond engineering, I&apos;m deeply curious about{" "}
+              <strong>AI integration</strong>, open-source collaboration, and emerging
+              technologies. When I&apos;m not shipping code or solving algorithmic
+              challenges, I enjoy writing, visual design, and experimenting with how
+              art and technology intersect on the web.
+            </p>
+
+            <div className="na-about-pillars">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={pillar.title} className="na-pillar-card">
+                    <div className="na-pillar-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </div>
+                    <h3 className="na-pillar-title">{pillar.title}</h3>
+                    <p className="na-pillar-text">{pillar.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Right: Editorial Manifest Card + Quote */}
+          <motion.div
+            className="na-about-side"
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16 }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <blockquote className="na-about-quote">
+              <span className="na-quote-label">MANIFESTO · 001</span>
+              <p className="na-quote-text">
+                &ldquo;An engineer&apos;s mind presented through an artist&apos;s lens.&rdquo;
+              </p>
+              <footer className="na-quote-author">— MEHAK, NEO-ATELIER</footer>
+            </blockquote>
+
+            <div className="na-manifest-card">
+              <div className="na-manifest-bar">
+                <div className="na-manifest-dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span className="na-manifest-file">atelier.profile.json</span>
+              </div>
+              <pre className="na-manifest-code">
+                {`{
+  "name": "Mehak",
+  "location": "Jalandhar, Punjab, IN",
+  "degree": "B.Tech CSE @ LKCTC",
+  "sgpa": 9.0,
+  "stack": ["MERN", "React Native", "AI/ML"],
+  "leadership": "President, AI Club",
+  "community": "SDC Member",
+  "beyondCode": ["Writing", "Design", "Art"]
+}`}
+              </pre>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Neo-Brutalist Stat Strip */}
         <motion.div
-          className="about-text-content"
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
+          className="na-stats-grid"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <p className="about-paragraph">
-            I&apos;m a <span className="about-highlight">Full Stack Developer</span> specializing in the{" "}
-            <span className="about-highlight">MERN stack</span> and{" "}
-            <span className="about-highlight">REST API development</span>, with hands-on experience
-            across internships, client projects, and independent applications — including{" "}
-            <span className="about-highlight">machine-learning-integrated</span> systems.
-          </p>
-          <p className="about-paragraph">
-            From building a location-based safety predictor powered by{" "}
-            <span className="about-highlight">Random Forest &amp; XGBoost</span> to developing
-            client e-commerce platforms and institutional role-based systems, I enjoy building software
-            that solves real problems — cleanly and responsively.
-          </p>
-          <p className="about-paragraph">
-            I&apos;m currently pursuing <span className="about-highlight">B.Tech in Computer Science</span> at
-            Lyallpur Khalsa College Technical Campus, Jalandhar (SGPA: 9.0), and actively
-            exploring systems-level thinking through competitive programming on LeetCode.
-          </p>
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className={`na-stat-card na-stat-card--${stat.accent}`}
+            >
+              <div className="na-stat-number">{stat.number}</div>
+              <div className="na-stat-label">{stat.label}</div>
+            </div>
+          ))}
         </motion.div>
       </div>
-
-      {/* Below: Animated Statistics */}
-      <motion.div
-        className="stats-grid"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, staggerChildren: 0.15 }}
-        viewport={{ once: true }}
-      >
-        {stats.map((stat, idx) => (
-          <motion.div
-            key={idx}
-            className="stat-card"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            viewport={{ once: true }}
-          >
-            <div className="stat-number">{stat.number}</div>
-            <div className="stat-label">{stat.label}</div>
-          </motion.div>
-        ))}
-      </motion.div>
     </section>
   );
 };

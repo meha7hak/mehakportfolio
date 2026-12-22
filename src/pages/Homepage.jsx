@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import Particles from "../components/Particles";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
+import Experience from "../components/Experience";
 import Achievements from "../components/Achievements";
 import Resume from "../components/Resume";
 import Contact from "../components/Contact";
@@ -16,57 +16,49 @@ const Homepage = () => {
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    // Initialize Lenis smooth scroll
+    const prefersReduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) return undefined;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 2,
+      touchMultiplier: 1.6,
     });
     lenisRef.current = lenis;
 
-    function raf(time) {
+    let rafId;
+    const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   return (
-    <main className="homepage-main">
-      {/* Top Navbar */}
+    <div className="na-app">
       <Navbar lenisRef={lenisRef} />
-
-      {/* 1. Background Particles fixed layer */}
-      <div className="homepage-particles-fixed">
-        <Particles
-          particleColors={["#ffffff", "#cf9eff", "#ff79dc"]}
-          particleCount={1200}
-          particleSpread={15}
-          speed={0.2}
-          particleBaseSize={90}
-          moveParticlesOnHover={true}
-          alphaParticles={false}
-          disableRotation={false}
-        />
-      </div>
-
-      {/* Content Sections */}
-      <div className="homepage-content-wrapper">
+      <main className="na-main">
         <Hero />
         <About />
         <Skills />
         <Projects />
+        <Experience />
         <Achievements />
         <Resume />
         <Contact />
-        <Footer />
-      </div>
-    </main>
+      </main>
+      <Footer lenisRef={lenisRef} />
+    </div>
   );
 };
 

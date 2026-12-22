@@ -1,8 +1,50 @@
-# Mehak — Full Stack Developer Portfolio
+# Mehak — NEO-ATELIER Portfolio (The Artistic Engineer)
 
-A futuristic, interactive portfolio built with React, featuring WebGL effects, Framer Motion animations, smooth Lenis scrolling, and a dark purple/black aesthetic.
+An experimental editorial React + Vite portfolio combining Neo-Brutalist composition with Digital Atelier aesthetics — *"An engineer's mind presented through an artist's lens."*
 
 **Live Portfolio:** [mehakportfolio-tan.vercel.app](https://mehakportfolio-tan.vercel.app/)
+
+## Palette & Typography
+- **Burgundy:** `#35101F`
+- **Dusty Pink:** `#D99BAF`
+- **Warm Ivory:** `#F4EEE8`
+- **Ink Black:** `#171315`
+- **Muted Rose:** `#A75A72`
+- **Stone:** `#D9CEC9`
+- **Fonts:** Clash Display (headings), DM Sans (body), Cormorant Garamond (editorial italic accents), Space Mono (metadata & labels).
+
+## Adding New Achievements (Gallery CMS Workflow)
+
+No component editing is required to add new achievement photos or certificates:
+
+1. Drop your image (`.jpg`, `.jpeg`, `.png`, or `.webp`) into:
+   ```
+   public/achievements/
+   ```
+2. Open `src/data/achievements.js` and add a new entry to `achievementsGallery`:
+   ```js
+   {
+     id: "unique-slug",
+     title: "Achievement Title",
+     category: "Hackathons", // Must match achievementCategories
+     date: "2026",
+     organization: "Event or Institution",
+     description: "Short editorial caption describing the milestone.",
+     image: "/achievements/your-photo.jpg", // or null for typographic plate
+     verifyUrl: null, // optional external verification URL
+     aspect: "tall", // "tall" | "wide" | "square" | "portrait"
+     tone: "burgundy", // "burgundy" | "pink" | "ivory" | "stone" | "rose"
+   }
+   ```
+3. The masonry gallery, category filters, and keyboard-accessible lightbox (`Escape` to close, `←` / `→` to navigate) update automatically.
+
+## Centralized Data Files
+- `src/data/projects.js` — Selected Work projects (add screenshots to `public/projects/` and set `image`).
+- `src/data/achievements.js` — Achievement Gallery items & categories.
+- `src/data/experience.js` — Experience, internships & open-source timeline.
+- `src/data/skills.js` — Grouped technology stacks.
+- **Portrait:** Replace `public/M1.jpeg` (or update `PORTRAIT_SRC` in `src/components/Hero.jsx`).
+- **Resume:** Replace `public/resume/MehakkResume75.pdf`.
 
 ---
 
@@ -13,7 +55,7 @@ A futuristic, interactive portfolio built with React, featuring WebGL effects, F
 Full Stack Developer skilled in the MERN stack and REST API development, with hands-on experience across internships and multiple client and independent projects, including machine-learning-integrated applications and client e-commerce platforms.
 
 - 🏆 LeetCode Contest Rating: **1,845** (Top 6.54% globally)
-- 📚 180+ DSA problems solved
+- 📚 350+ DSA problems solved
 - 🎓 B.Tech CSE @ LKCTC (SGPA: 9.0)
 
 ---

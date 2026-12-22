@@ -17,6 +17,6 @@
 
 @media (max-width: 768px) {
   .warp-text {
-    height: 180px !important;
+    height: 350+px !important;
   }
 }

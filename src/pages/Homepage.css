@@ -1,25 +1,11 @@
-/* Main Homepage container styling */
-
-.homepage-main {
+.na-app {
   width: 100%;
   min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-  background-color: #060010;
-  color: var(--text-primary);
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
-/* Background Particles Layer - Fixed behind all sections */
-.homepage-particles-fixed {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Section wrapper content container */
-.homepage-content-wrapper {
-  position: relative;
-  z-index: 2;
+.na-main {
   width: 100%;
 }
