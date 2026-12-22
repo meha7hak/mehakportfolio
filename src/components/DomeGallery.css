@@ -200,3 +200,9 @@ main.sphere-main {
 .edge-fade--bottom {
   bottom: 0;
 }
+
+@media (max-width: 640px) {
+  .edge-fade {
+    height: 68px;
+  }
+}

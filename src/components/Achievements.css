@@ -9,5 +9,11 @@
 .achievements-dome-wrap {
   position: relative;
   width: 100%;
-  height: clamp(520px, 85vh, 780px);
+  height: clamp(440px, 78vh, 780px);
+}
+
+@media (max-width: 640px) {
+  .achievements-dome-wrap {
+    height: clamp(380px, 64vh, 520px);
+  }
 }

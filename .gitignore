@@ -24,7 +24,3 @@ dist-ssr
 *.sw?
 InstructionsP
 MehakkResume.docx
-MehakAResume.pdf
-
-public/achievements/*
-!public/achievements/README.txt
