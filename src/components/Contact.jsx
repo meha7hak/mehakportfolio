@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Send, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, ArrowUpRight, Copy, Check, RotateCcw } from "lucide-react";
+import TearTicket from "./TearTicket";
 import "./Contact.css";
 
 const GithubIcon = ({ size = 18 }) => (
@@ -18,11 +19,13 @@ const LinkedinIcon = ({ size = 18 }) => (
   </svg>
 );
 
+const EMAIL = "mehak.kotarya786@gmail.com";
+
 const contactLinks = [
   {
     label: "Email",
-    value: "mehak.kotarya786@gmail.com",
-    href: "mailto:mehak.kotarya786@gmail.com",
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
     icon: Mail,
     external: false,
   },
@@ -50,19 +53,17 @@ const contactLinks = [
 ];
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [torn, setTorn] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (formData.name.trim() && formData.email.trim() && formData.message.trim()) {
-      setSubmitted(true);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* fallback ignored if clipboard blocked */
     }
-  };
-
-  const resetForm = () => {
-    setFormData({ name: "", email: "", message: "" });
-    setSubmitted(false);
   };
 
   return (
@@ -116,98 +117,99 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Right: Editorial Contact Form */}
+          {/* Right: Interactive TearTicket Invite */}
           <motion.div
-            className="na-contact-form-wrap"
+            className="na-ticket-col"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1 }}
             viewport={{ once: true, amount: 0.2 }}
           >
-            {submitted ? (
-              <div className="na-form-success">
-                <CheckCircle2 size={36} aria-hidden="true" />
-                <h3>Message received!</h3>
-                <p>
-                  Thank you, <strong>{formData.name}</strong>. For the fastest
-                  reply, you can also send this directly to{" "}
-                  <a href={`mailto:mehak.kotarya786@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${formData.name}`)}&body=${encodeURIComponent(formData.message)}`}>
-                    mehak.kotarya786@gmail.com
-                  </a>
-                  .
-                </p>
+            <p className="na-ticket-hint">
+              {torn ? "Pass redeemed — reach out anytime ✦" : "Drag the stub to tear your collaboration pass"}
+            </p>
+
+            <div className="na-ticket-stage">
+              <TearTicket
+                image="/mehak-ticket.jpg"
+                imageAlt="Mehak collaboration pass portrait"
+                orientation="vertical"
+                scrim
+                imageRadius={8}
+                torn={torn}
+                onTear={() => setTorn(true)}
+                width={290}
+                height={460}
+                stubSize={135}
+                radius={16}
+                holes={12}
+                holeSize={6}
+                notch={3}
+                roughness={0}
+                tearAngle={30}
+                stretch={30}
+                resistance={0.45}
+                rotate={3}
+                tilt
+                tiltMax={9}
+                tiltReach={260}
+                parallax={6}
+                perspective={1000}
+                background="#F4EEE8"
+                stubBackground="#D99BAF"
+                color="#171315"
+                border
+                borderColor="#171315"
+                borderWidth={1.5}
+                recenter
+                ariaLabel="Tear off collaboration pass stub"
+                stub={
+                  <div className="na-ticket-stub">
+                    <span className="na-stub-top">ADMIT ONE</span>
+                    <strong className="na-stub-main">TEAR HERE</strong>
+                    <span className="na-stub-no">NO. 078619</span>
+                  </div>
+                }
+              >
+                <div className="na-ticket-body">
+                  <span className="na-ticket-kicker">MEHAK® · PASS</span>
+                  <h3 className="na-ticket-title">Let&apos;s Create Together</h3>
+                  <p className="na-ticket-sub">
+                    Full Stack · AI/ML · Jalandhar, IN
+                  </p>
+                </div>
+              </TearTicket>
+            </div>
+
+            <div className="na-ticket-actions">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="na-btn na-btn--pink"
+              >
+                <Mail size={15} aria-hidden="true" />
+                <span>Say Hello</span>
+              </a>
+
+              <button
+                type="button"
+                className="na-btn na-btn--ivory"
+                onClick={handleCopyEmail}
+              >
+                {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                <span>{copied ? "Copied!" : "Copy Email"}</span>
+              </button>
+
+              {torn && (
                 <button
                   type="button"
-                  className="na-btn na-btn--primary"
-                  onClick={resetForm}
+                  className="na-btn na-btn--restore"
+                  onClick={() => setTorn(false)}
                 >
-                  Send Another Message
+                  <RotateCcw size={15} aria-hidden="true" />
+                  <span>Reset</span>
                 </button>
-              </div>
-            ) : (
-              <form className="na-contact-form" onSubmit={handleSubmit}>
-                <div className="na-form-header">
-                  <span>DISPATCH NOTE</span>
-                  <span>RESPONSE &lt; 24–48H</span>
-                </div>
-
-                <div className="na-form-group">
-                  <label htmlFor="contact-name" className="na-form-label">
-                    Your Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    placeholder="e.g. Aarav Sharma"
-                    className="na-form-input"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                  />
-                </div>
-
-                <div className="na-form-group">
-                  <label htmlFor="contact-email" className="na-form-label">
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    className="na-form-input"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                  />
-                </div>
-
-                <div className="na-form-group">
-                  <label htmlFor="contact-message" className="na-form-label">
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={4}
-                    placeholder="Tell me about your idea, role, or collaboration..."
-                    className="na-form-textarea"
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                  />
-                </div>
-
-                <button type="submit" className="na-btn na-btn--primary na-submit-btn">
-                  <Send size={16} aria-hidden="true" />
-                  <span>Send Message</span>
-                </button>
-              </form>
-            )}
+              )}
+            </div>
           </motion.div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Download, Eye, FileText, ArrowUpRight } from "lucide-react";
 import "./Resume.css";
 
-const RESUME_PDF = "/resume/MehakkResume75.pdf";
+const RESUME_PDF = "/resume/MehakAResume.pdf";
 
 const highlights = [
   { label: "Education", value: "B.Tech CSE · LKCTC (SGPA 9.0)" },
@@ -79,7 +79,7 @@ const Resume = () => {
             </div>
 
             <div className="na-cv-foot">
-              <span>FILE: MehakkResume75.pdf</span>
+              <span>FILE: MehakAResume.pdf</span>
               <span className="na-cv-status">READY</span>
             </div>
           </div>

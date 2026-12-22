@@ -1,5 +1,5 @@
 /**
- * Centralized Skills Data — NEO-ATELIER
+ * Centralized Skills Data
  * Sourced strictly from Mehak's existing portfolio & README.md.
  * Displayed without meaningless percentage bars.
  */

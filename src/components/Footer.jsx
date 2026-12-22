@@ -41,8 +41,6 @@ const Footer = ({ lenisRef }) => {
 
         <div className="na-footer-meta">
           <span>&copy; {year} Mehak. All rights reserved.</span>
-          <span className="na-footer-sep" aria-hidden="true">·</span>
-          <span>NEO-ATELIER Edition</span>
         </div>
 
         <div className="na-footer-actions">

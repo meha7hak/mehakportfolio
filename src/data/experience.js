@@ -1,5 +1,5 @@
 /**
- * Centralized Experience & Open Source Timeline — NEO-ATELIER
+ * Centralized Experience & Open Source Timeline
  * Sourced strictly from Mehak's documented README.md and portfolio.
  */
 

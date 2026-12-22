@@ -111,7 +111,7 @@ const About = () => {
               <p className="na-quote-text">
                 &ldquo;An engineer&apos;s mind presented through an artist&apos;s lens.&rdquo;
               </p>
-              <footer className="na-quote-author">— MEHAK, NEO-ATELIER</footer>
+              <footer className="na-quote-author">— MEHAK</footer>
             </blockquote>
 
             <div className="na-manifest-card">

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, Download, Sparkles } from "lucide-react";
 import "./Hero.css";
 
-const RESUME_PDF = "/resume/MehakkResume75.pdf";
+const RESUME_PDF = "/resume/MehakAResume.pdf";
 /**
  * Replace `/M1.jpeg` with any preferred portrait stored in `public/`.
  * Existing portraits available: `/M1.jpeg` and `/mehak.jpeg`.
@@ -26,7 +26,7 @@ const LinkedinIcon = ({ size = 16 }) => (
 );
 
 const marqueeItems = [
-  "NEO-ATELIER",
+  "MEHAK®",
   "FULL STACK ENGINEERING",
   "AI & ML INTEGRATION",
   "MERN STACK",
@@ -48,10 +48,6 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="na-hero-meta-row">
-            <span className="na-kicker">Issue 01 · Neo-Atelier</span>
-            <span className="na-hero-coords">31.3260° N · 75.5762° E</span>
-          </div>
 
           <h1 className="na-hero-title">
             <motion.span

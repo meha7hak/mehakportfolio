@@ -1,6 +1,6 @@
-# Mehak — NEO-ATELIER Portfolio (The Artistic Engineer)
+# Mehak — Personal Developer Portfolio
 
-An experimental editorial React + Vite portfolio combining Neo-Brutalist composition with Digital Atelier aesthetics — *"An engineer's mind presented through an artist's lens."*
+An experimental editorial React + Vite portfolio — *"An engineer's mind presented through an artist's lens."*
 
 **Live Portfolio:** [mehakportfolio-tan.vercel.app](https://mehakportfolio-tan.vercel.app/)
 
@@ -13,30 +13,19 @@ An experimental editorial React + Vite portfolio combining Neo-Brutalist composi
 - **Stone:** `#D9CEC9`
 - **Fonts:** Clash Display (headings), DM Sans (body), Cormorant Garamond (editorial italic accents), Space Mono (metadata & labels).
 
-## Adding New Achievements (Gallery CMS Workflow)
+## Adding New Achievements (3D Dome Gallery)
 
-No component editing is required to add new achievement photos or certificates:
+The Achievement Gallery is a photo-only interactive 3D dome:
 
 1. Drop your image (`.jpg`, `.jpeg`, `.png`, or `.webp`) into:
    ```
    public/achievements/
    ```
-2. Open `src/data/achievements.js` and add a new entry to `achievementsGallery`:
+2. Open `src/data/achievements.js` and add or update an entry in `achievementPhotos`:
    ```js
-   {
-     id: "unique-slug",
-     title: "Achievement Title",
-     category: "Hackathons", // Must match achievementCategories
-     date: "2026",
-     organization: "Event or Institution",
-     description: "Short editorial caption describing the milestone.",
-     image: "/achievements/your-photo.jpg", // or null for typographic plate
-     verifyUrl: null, // optional external verification URL
-     aspect: "tall", // "tall" | "wide" | "square" | "portrait"
-     tone: "burgundy", // "burgundy" | "pink" | "ivory" | "stone" | "rose"
-   }
+   { id: "ach-01", src: "/achievements/your-photo.jpg", alt: "Achievement photo 1" }
    ```
-3. The masonry gallery, category filters, and keyboard-accessible lightbox (`Escape` to close, `←` / `→` to navigate) update automatically.
+3. The 3D dome gallery and photo-only lightbox (`Escape` to close, `←` / `→` to navigate) update automatically.
 
 ## Centralized Data Files
 - `src/data/projects.js` — Selected Work projects (add screenshots to `public/projects/` and set `image`).
@@ -44,7 +33,7 @@ No component editing is required to add new achievement photos or certificates:
 - `src/data/experience.js` — Experience, internships & open-source timeline.
 - `src/data/skills.js` — Grouped technology stacks.
 - **Portrait:** Replace `public/M1.jpeg` (or update `PORTRAIT_SRC` in `src/components/Hero.jsx`).
-- **Resume:** Replace `public/resume/MehakkResume75.pdf`.
+- **Resume:** Replace `public/resume/MehakAResume.pdf`.
 
 ---
 
@@ -89,7 +78,7 @@ Full Stack Developer skilled in the MERN stack and REST API development, with ha
 | **Flipped — PDF Reader** | Realistic page-flip web PDF reader with PDF.js | [Live](https://flipped-vtic.vercel.app/) |
 | **Celebration Station** | Interactive digital event invitation site | [Live](https://celebration-station.vercel.app/) |
 | **ItzFizz** | Scroll-driven hero animation showcase | [Live](https://meha7hak.github.io/itzfizz/) · [Repo](https://github.com/meha7hak/itzfizz) |
-| **Kaypee Bakery Website** | MERN client bakery with WhatsApp ordering | In Progress |
+| **BioCore Diagnostics Laboratory** | Client web platform for diagnostic services | [Live](https://bio-core-diagnostics-laboratory.vercel.app/) |
 | **Boutique E-Commerce** | MERN client e-commerce (catalog, cart, orders) | Client Project |
 | **Zero to Hero** | Gemini-AI waste reward platform | 2nd Place — Tech Symphonic 2025 |
 | **Whisper of Arts** | Art marketplace (buy/sell/bid) | Personal |

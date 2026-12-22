@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Download } from "lucide-react";
 import "./Navbar.css";
 
-const RESUME_PDF = "/resume/MehakkResume75.pdf";
+const RESUME_PDF = "/resume/MehakAResume.pdf";
 
 const navItems = [
   { label: "Home", href: "#home" },

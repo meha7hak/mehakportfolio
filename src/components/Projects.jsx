@@ -78,7 +78,7 @@ const Projects = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             Real systems shipped across AI/ML, full-stack web, client engagements,
-            and mobile applications. Links are displayed only when live and verified.
+            and mobile applications.
           </motion.p>
         </div>
 
@@ -116,11 +116,10 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2) }}
-                className={`na-project-card ${
-                  activeCategory === "All" && project.layout === "wide"
+                className={`na-project-card ${activeCategory === "All" && project.layout === "wide"
                     ? "is-wide"
                     : ""
-                }`}
+                  }`}
               >
                 <ProjectPlate project={project} />
 

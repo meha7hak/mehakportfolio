@@ -1,11 +1,11 @@
 /**
- * Centralized Projects Data — NEO-ATELIER
+ * Centralized Projects Data
  *
  * All URLs and descriptions below are verified from Mehak's existing
  * portfolio (`src/components/Projects.jsx` & `README.md`).
  * - Set `demoUrl` or `githubUrl` to `null` when unavailable (buttons hide automatically).
  * - Optional `image`: place screenshots inside `public/projects/` and set e.g. `"/projects/dora.png"`.
- *   When `image` is null, a custom Neo-Atelier editorial visual plate is rendered instead.
+ *   When `image` is null, a custom editorial visual plate is rendered instead.
  */
 
 export const projectCategories = [
@@ -68,24 +68,24 @@ export const projectsData = [
     imageAlt: "DLS Duty Leave System preview plate",
   },
   {
-    id: "kaypee-bakery",
+    id: "biocore-diagnostics",
     index: "03",
-    title: "Kaypee Bakery",
-    shortTitle: "Kaypee",
+    title: "BioCore Diagnostics Laboratory",
+    shortTitle: "BioCore",
     category: "Client",
-    type: "Client Project — In Progress",
+    type: "Client Project",
     date: "2026",
     layout: "tall",
     palette: "pink",
     description:
-      "Building an end-to-end MERN bakery website with product showcase and ordering features for an active client engagement. Implements WhatsApp-based real-time order communication.",
-    techStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    features: ["Product showcase", "Order management", "WhatsApp-based order communication"],
+      "Designed and developed a modern client web platform for BioCore Diagnostics Laboratory, presenting diagnostic services, lab information, and an accessible patient-friendly experience.",
+    techStack: ["React.js", "Vite", "Responsive UI Design"],
+    features: ["Client website", "Diagnostic service showcase", "Responsive patient-friendly UI"],
     achievement: null,
-    demoUrl: null,
+    demoUrl: "https://bio-core-diagnostics-laboratory.vercel.app/",
     githubUrl: null,
     image: null,
-    imageAlt: "Kaypee Bakery preview plate",
+    imageAlt: "BioCore Diagnostics Laboratory preview plate",
   },
   {
     id: "whisper-of-arts",
